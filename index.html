@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهمة الكيمياء البديلة — الصف السابع والثامن</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root {
+  --teal:   #0d7377;
+  --teal2:  #14a085;
+  --amber:  #e67e22;
+  --amber2: #f39c12;
+  --navy:   #1a2f4a;
+  --rose:   #c0392b;
+  --sage:   #27ae60;
+  --bg:     #f0f4f8;
+  --card:   #ffffff;
+  --shadow: 0 4px 24px rgba(13,115,119,0.10);
+  --r:      18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:#222;min-height:100vh;}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(120deg,var(--navy) 0%,var(--teal) 60%,var(--teal2) 100%);
+  color:#fff;padding:0;
+  box-shadow:0 6px 30px rgba(13,115,119,0.25);
+  position:relative;overflow:hidden;
+}
+header::before{
+  content:'⚛';position:absolute;right:-30px;top:-20px;font-size:200px;
+  opacity:0.05;pointer-events:none;
+}
+.hdr-inner{max-width:960px;margin:0 auto;padding:28px 20px;
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center;}
+.hdr-logo{height:76px;border-radius:14px;background:#fff;padding:6px;
+  box-shadow:0 3px 14px rgba(0,0,0,0.25);}
+.hdr-txt{text-align:center;}
+.hdr-txt h1{font-size:1.85rem;font-weight:900;letter-spacing:0.5px;
+  text-shadow:1px 2px 6px rgba(0,0,0,0.3);margin-bottom:4px;}
+.hdr-txt h2{font-size:1.1rem;color:#a8e6cf;font-weight:600;margin-bottom:3px;}
+.hdr-txt p{font-size:0.88rem;color:#c8eee8;opacity:0.85;}
+
+/* ── MAIN ── */
+main{max-width:960px;margin:0 auto;padding:32px 16px;}
+
+/* ── GENERIC CARD ── */
+.card{background:var(--card);border-radius:var(--r);
+  padding:26px 28px;margin-bottom:30px;box-shadow:var(--shadow);}
+
+/* ── STUDENT INFO ── */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:540px){.info-grid{grid-template-columns:1fr;}}
+.field label{display:block;font-weight:700;color:#444;margin-bottom:6px;font-size:0.95rem;}
+.field input{
+  width:100%;padding:11px 14px;border-radius:10px;
+  border:2px solid #d4e8e0;font-size:1rem;
+  font-family:'Tajawal',sans-serif;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,115,119,0.12);}
+
+/* ── SECTION TITLE BAR ── */
+.sec-bar{
+  display:flex;align-items:center;gap:14px;margin-bottom:20px;
+  padding-bottom:14px;border-bottom:2px solid #eef2f5;
+}
+.sec-num{
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1.1rem;color:#fff;flex-shrink:0;
+}
+.sec-info h3{font-size:1.15rem;font-weight:800;margin-bottom:2px;}
+.sec-info p{font-size:0.85rem;color:#777;}
+
+/* instructions banner */
+.banner{
+  border-radius:12px;padding:16px 20px;margin-bottom:20px;
+  font-size:0.95rem;line-height:1.85;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.banner .icon{font-size:1.4rem;flex-shrink:0;margin-top:2px;}
+.banner.teal{background:#e0f5f3;border:1.5px solid #8ed8d4;color:#0d5c5f;}
+.banner.amber{background:#fef5e7;border:1.5px solid #f5cba7;color:#784212;}
+
+/* ─────────────────────────────────────────
+   TASK 1 — ELEMENT CARDS (drag symbol to card)
+───────────────────────────────────────── */
+.t1-layout{display:flex;flex-direction:column;gap:22px;}
+.t1-symbols-pool{
+  display:flex;flex-wrap:wrap;gap:12px;
+  padding:18px;background:#f8f9fa;border-radius:12px;
+  border:2px dashed #bcd;min-height:64px;
+}
+.sym-chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 18px;border-radius:30px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  color:#fff;font-weight:800;font-size:1.05rem;
+  cursor:grab;user-select:none;
+  box-shadow:0 3px 10px rgba(13,115,119,0.22);
+  transition:transform .15s,box-shadow .15s;
+}
+.sym-chip:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,115,119,0.32);}
+.sym-chip.used{opacity:.35;cursor:not-allowed;pointer-events:none;}
+
+.t1-cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:16px;
+}
+.elem-target{
+  border-radius:14px;border:2.5px dashed #bcd;
+  padding:18px 12px;text-align:center;
+  background:#fafdff;min-height:130px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;transition:border-color .2s,background .2s;position:relative;
+  cursor:pointer;
+}
+.elem-target:hover{border-color:var(--teal);background:#eef8f7;}
+.elem-target.correct{border-color:var(--sage);background:#eafaf1;}
+.elem-target.wrong{border-color:var(--rose);background:#fdecea;animation:shake .4s;}
+.elem-target .t-name{font-size:1rem;font-weight:700;color:var(--navy);}
+.elem-target .t-hint{font-size:0.78rem;color:#888;margin-top:2px;}
+.elem-target .t-drop{
+  width:60px;height:60px;border-radius:10px;
+  background:#eef2f5;border:2px dashed #ccd;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;font-weight:900;color:#bbb;
+  transition:all .2s;
+}
+.elem-target.correct .t-drop{background:var(--teal);color:#fff;border-color:var(--teal);font-size:1.6rem;}
+.elem-target.wrong .t-drop{background:#fbd;color:var(--rose);border-color:var(--rose);}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+.t1-score{
+  margin-top:10px;padding:12px 16px;border-radius:10px;
+  background:#e0f5f3;color:var(--teal);font-weight:700;font-size:0.95rem;
+  display:none;
+}
+.t1-score.show{display:block;}
+
+/* ─────────────────────────────────────────
+   TASK 2 — WRITE SYMBOL + ATOMIC NUMBER
+───────────────────────────────────────── */
+.t2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;}
+.t2-item{
+  background:#f8fbff;border-radius:14px;padding:18px 16px;
+  border:1.5px solid #d4e4f0;display:flex;flex-direction:column;gap:12px;
+}
+.t2-item h4{font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.t2-item .hint{font-size:0.8rem;color:#888;margin-top:-8px;}
+
+/* the visual "element card" preview inside t2 */
+.mini-card{
+  width:100%;aspect-ratio:1/1;border-radius:12px;
+  background:linear-gradient(135deg,var(--navy),var(--teal));
+  color:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;font-family:'Cairo',sans-serif;
+  box-shadow:0 4px 14px rgba(0,0,0,0.15);
+  transition:all .3s;
+}
+.mini-card .mc-atomic{
+  position:absolute;bottom:10px;left:12px;
+  font-size:0.9rem;font-weight:700;opacity:0.85;
+}
+.mini-card .mc-sym{font-size:2.4rem;font-weight:900;line-height:1;}
+.mini-card .mc-name{font-size:0.75rem;margin-top:4px;opacity:0.8;}
+.mini-card.empty{background:#e8ecf0;color:#aaa;box-shadow:none;}
+
+.t2-inputs{display:flex;gap:10px;}
+.t2-inp{flex:1;padding:9px 12px;border-radius:9px;
+  border:2px solid #d4e4f0;font-size:0.95rem;
+  font-family:'Tajawal',sans-serif;outline:none;transition:border-color .2s;}
+.t2-inp:focus{border-color:var(--teal);}
+.t2-inp.sym{max-width:70px;text-align:center;font-weight:800;}
+
+.t2-check-btn{
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  color:#fff;border:none;border-radius:10px;
+  padding:11px 0;font-size:0.95rem;font-weight:700;
+  cursor:pointer;font-family:'Tajawal',sans-serif;
+  transition:all .2s;width:100%;margin-top:4px;
+}
+.t2-check-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.t2-feedback{
+  font-size:0.85rem;font-weight:700;padding:8px 12px;
+  border-radius:8px;text-align:center;display:none;
+}
+.t2-feedback.show{display:block;}
+.t2-feedback.ok{background:#eafaf1;color:var(--sage);}
+.t2-feedback.err{background:#fdecea;color:var(--rose);}
+.t2-feedback.hint{background:#fef5e7;color:var(--amber);}
+
+/* ─────────────────────────────────────────
+   TASK 3 — ATOM BUILDER
+───────────────────────────────────────── */
+.t3-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:620px){.t3-layout{grid-template-columns:1fr;}}
+
+.atom-selector h4{font-weight:800;color:var(--navy);margin-bottom:12px;font-size:1rem;}
+.atom-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.atom-btn{
+  padding:10px 6px;border-radius:10px;
+  border:2px solid #d4e4f0;background:#fafdff;
+  font-family:'Tajawal',sans-serif;font-weight:700;
+  font-size:0.92rem;cursor:pointer;color:var(--navy);
+  transition:all .2s;text-align:center;
+}
+.atom-btn:hover{border-color:var(--teal);background:#e0f5f3;}
+.atom-btn.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+/* Bohr diagram */
+.bohr-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.bohr-diagram{
+  width:260px;height:260px;position:relative;flex-shrink:0;
+}
+.bohr-svg{width:100%;height:100%;}
+
+.bohr-info{width:100%;background:#f8fbff;border-radius:12px;padding:14px 16px;border:1.5px solid #d4e4f0;}
+.bohr-info table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+.bohr-info td{padding:6px 8px;border-bottom:1px solid #eef2f5;color:#444;}
+.bohr-info td:first-child{font-weight:700;color:var(--navy);width:55%;}
+.bohr-info tr:last-child td{border-bottom:none;}
+
+/* ─────────────────────────────────────────
+   TASK 4 — ELECTRON CONFIGURATION
+───────────────────────────────────────── */
+.t4-intro{
+  background:#fef8ee;border-radius:12px;padding:16px 20px;
+  border:1.5px solid #f5cba7;margin-bottom:18px;
+  font-size:0.93rem;color:#784212;line-height:1.9;
+}
+.t4-intro strong{color:var(--amber);}
+
+.t4-elem-pick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
+.t4-pick-btn{
+  padding:8px 16px;border-radius:30px;
+  border:2px solid #d4e4f0;background:#fafdff;
+  font-family:'Tajawal',sans-serif;font-weight:700;font-size:0.92rem;
+  cursor:pointer;color:var(--navy);transition:all .2s;
+}
+.t4-pick-btn:hover{border-color:var(--amber);background:#fef5e7;}
+.t4-pick-btn.active{background:var(--amber);color:#fff;border-color:var(--amber);}
+
+.t4-workspace{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:580px){.t4-workspace{grid-template-columns:1fr;}}
+
+.orbit-builder{display:flex;flex-direction:column;gap:14px;}
+.orbit-row{display:flex;align-items:center;gap:12px;}
+.orbit-label{font-weight:800;color:var(--navy);font-size:0.95rem;min-width:80px;}
+.orbit-slots{display:flex;gap:7px;flex-wrap:wrap;}
+.e-slot{
+  width:36px;height:36px;border-radius:50%;
+  border:2px solid #ccd;background:#f0f4f8;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;cursor:pointer;transition:all .2s;color:#bbb;
+  font-weight:700;
+}
+.e-slot:hover{border-color:var(--amber);background:#fef5e7;}
+.e-slot.filled{background:var(--amber2);border-color:var(--amber);color:#fff;box-shadow:0 2px 8px rgba(230,126,34,0.3);}
+.e-slot.locked{cursor:default;}
+
+.config-display{
+  background:var(--navy);color:#fff;border-radius:14px;
+  padding:22px;display:flex;flex-direction:column;gap:14px;
+}
+.config-display h4{font-size:1rem;font-weight:800;opacity:0.7;margin-bottom:2px;}
+.config-formula{font-size:1.6rem;font-weight:900;letter-spacing:2px;color:#a8e6cf;line-height:1.3;min-height:40px;}
+.config-check{
+  padding:10px 14px;border-radius:10px;font-size:0.9rem;font-weight:700;
+  display:none;margin-top:4px;
+}
+.config-check.show{display:block;}
+.config-check.ok{background:rgba(39,174,96,0.25);color:#a8e6cf;}
+.config-check.err{background:rgba(192,57,43,0.25);color:#f1948a;}
+
+.t4-submit-btn{
+  background:linear-gradient(135deg,var(--amber),var(--amber2));
+  color:#fff;border:none;border-radius:10px;
+  padding:12px;font-size:1rem;font-weight:800;
+  cursor:pointer;font-family:'Tajawal',sans-serif;
+  transition:all .2s;width:100%;margin-top:6px;
+}
+.t4-submit-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+
+/* ── RUBRIC ── */
+.rubric-wrap{overflow-x:auto;}
+.rubric{width:100%;border-collapse:collapse;font-size:0.87rem;}
+.rubric th{
+  padding:12px 10px;text-align:center;
+  background:linear-gradient(90deg,var(--navy),var(--teal));
+  color:#fff;border:1px solid #dde;
+}
+.rubric td{padding:10px 10px;border:1px solid #dee2e6;text-align:center;color:#444;vertical-align:top;}
+.rubric tr:nth-child(odd) td:first-child{background:#f8f9fa;font-weight:700;color:var(--navy);}
+.rubric tr:nth-child(even) td:first-child{font-weight:700;color:var(--navy);}
+
+/* ── SELF REFLECTION ── */
+.reflect-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:560px){.reflect-grid{grid-template-columns:1fr;}}
+.reflect-q label{display:block;font-weight:700;margin-bottom:8px;font-size:0.95rem;}
+textarea{
+  width:100%;padding:11px 13px;border-radius:10px;
+  border:2px solid #d4e4f0;font-family:'Tajawal',sans-serif;
+  font-size:0.93rem;line-height:1.7;min-height:90px;
+  resize:vertical;outline:none;transition:border-color .2s;
+}
+textarea:focus{border-color:var(--teal);}
+.stars-row{display:flex;gap:10px;margin-top:10px;}
+.star-btn{
+  width:46px;height:46px;border-radius:50%;border:none;
+  background:#e9ecef;color:#bbb;font-size:1.4rem;
+  cursor:pointer;transition:all .22s;
+}
+.star-btn.on{background:var(--amber2);color:#fff;box-shadow:0 3px 10px rgba(243,156,18,0.4);transform:scale(1.12);}
+
+/* ── SCORE SUMMARY ── */
+.score-summary{
+  background:linear-gradient(135deg,var(--navy),var(--teal));
+  border-radius:var(--r);padding:32px 28px;margin-bottom:30px;
+  color:#fff;text-align:center;box-shadow:var(--shadow);display:none;
+}
+.score-summary.show{display:block;}
+.score-summary h3{font-size:1.4rem;margin-bottom:10px;}
+.score-big{font-size:4.5rem;font-weight:900;line-height:1;color:#a8e6cf;}
+.score-sub{opacity:.75;margin-top:4px;font-size:1rem;}
+.score-grade{
+  display:inline-block;margin-top:14px;padding:7px 24px;
+  border-radius:30px;background:rgba(255,255,255,0.18);
+  font-size:1.25rem;font-weight:800;
+}
+
+/* ── MOTIVATIONAL CARD ── */
+.card-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;display:none;}
+.card-wrap.show{display:flex;}
+
+#mot-card{
+  width:100%;max-width:580px;border-radius:22px;overflow:hidden;
+  box-shadow:0 12px 44px rgba(0,0,0,0.22);font-family:'Cairo',sans-serif;
+}
+.mc-inner{
+  padding:38px 34px 32px;
+  background:linear-gradient(145deg,#0d2137 0%,#0d7377 55%,#14a085 100%);
+  color:#fff;text-align:center;position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.mc-stripe{position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,#f9ca24,#f0932b,#6c5ce7,#00b894,#f9ca24);}
+.mc-atom-icon{font-size:2.8rem;opacity:0.15;position:absolute;left:16px;top:16px;pointer-events:none;}
+.mc-label{font-size:0.88rem;opacity:.7;letter-spacing:1.5px;text-transform:uppercase;}
+.mc-name{
+  font-size:2rem;font-weight:900;
+  background:linear-gradient(90deg,#a8e6cf,#fff,#ffeaa7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-shadow:none;
+}
+.mc-badge-pill{
+  display:inline-block;padding:7px 26px;border-radius:30px;
+  font-size:1.2rem;font-weight:800;
+  box-shadow:0 4px 14px rgba(0,0,0,0.22);
+}
+.mc-msg{
+  font-size:0.98rem;line-height:1.9;color:rgba(255,255,255,.92);
+  max-width:460px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);border-radius:14px;
+  padding:16px 20px;backdrop-filter:blur(4px);
+}
+.mc-score-line{font-size:0.88rem;opacity:.7;}
+.mc-footer{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding-top:14px;border-top:1px solid rgba(255,255,255,.18);
+  font-size:0.88rem;
+}
+.mc-sig{text-align:right;opacity:.85;}
+.mc-sig strong{display:block;font-size:1rem;color:#a8e6cf;}
+.mc-icon-circle{
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+}
+.mc-bot-stripe{position:absolute;bottom:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#a8e6cf,#ffeaa7,#a8e6cf);}
+
+.gen-btn{
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  color:#fff;border:none;border-radius:12px;
+  padding:14px 36px;font-size:1.05rem;font-weight:800;
+  cursor:pointer;font-family:'Tajawal',sans-serif;
+  box-shadow:0 5px 18px rgba(13,115,119,0.3);transition:all .25s;
+}
+.gen-btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(13,115,119,0.38);}
+.dl-btn{
+  background:linear-gradient(135deg,var(--sage),#1a8c4a);
+  color:#fff;border:none;border-radius:12px;
+  padding:12px 30px;font-size:1rem;font-weight:800;
+  cursor:pointer;font-family:'Tajawal',sans-serif;
+  box-shadow:0 4px 14px rgba(39,174,96,.3);transition:all .25s;
+}
+.dl-btn:hover{transform:translateY(-2px);}
+
+footer{text-align:center;padding:22px;color:#888;font-size:0.88rem;}
+
+/* ── TASK 5 MATCHING ── */
+.match-stage{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;}
+.match-col{flex:1;min-width:160px;}
+.match-col-title{font-weight:800;color:var(--navy);margin-bottom:12px;font-size:0.97rem;}
+.match-item{
+  padding:12px 16px;border-radius:10px;margin-bottom:10px;
+  border:2px solid #d4e4f0;background:#fafdff;
+  font-family:'Tajawal',sans-serif;font-weight:600;font-size:0.93rem;
+  cursor:pointer;color:var(--navy);transition:all .2s;
+  display:block;width:100%;text-align:right;
+}
+.match-item:hover{border-color:var(--teal);background:#e0f5f3;}
+.match-item.active{border-color:var(--teal);background:#b2ebf2;color:var(--navy);
+  box-shadow:0 0 0 3px rgba(13,115,119,.18);}
+.match-item.matched-ok{background:var(--sage);color:#fff;border-color:var(--sage);cursor:default;}
+.match-item.matched-err{animation:shake .4s;background:#fdecea;border-color:var(--rose);}
+.match-connector{display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;padding-top:38px;color:#aaa;flex-shrink:0;}
+.match-score-bar{
+  margin-top:14px;padding:12px 16px;border-radius:10px;
+  background:#e0f5f3;color:var(--teal);font-weight:700;
+  font-size:0.95rem;display:none;
+}
+.match-score-bar.show{display:block;}
+
+/* ── TASK 6 ELEMENT CARD CREATOR ── */
+.t6-layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+@media(max-width:580px){.t6-layout{grid-template-columns:1fr;}}
+.t6-inputs{display:flex;flex-direction:column;gap:14px;}
+.t6-field label{display:block;font-weight:700;color:#444;margin-bottom:6px;font-size:0.93rem;}
+.t6-field input, .t6-field select{
+  width:100%;padding:10px 14px;border-radius:10px;
+  border:2px solid #d4e8e0;font-size:1rem;
+  font-family:'Tajawal',sans-serif;outline:none;transition:border-color .2s;
+}
+.t6-field input:focus,.t6-field select:focus{border-color:var(--teal);}
+.t6-preview{display:flex;flex-direction:column;align-items:center;gap:16px;}
+
+/* big element card */
+.big-elem-card{
+  width:220px;height:220px;border-radius:22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;font-family:'Cairo',sans-serif;
+  box-shadow:0 8px 28px rgba(0,0,0,.18);
+  background:linear-gradient(145deg,var(--navy),var(--teal));
+  color:#fff;text-align:center;padding:18px;
+  transition:all .35s;
+}
+.big-elem-card.empty{background:#e8ecf0;color:#aaa;box-shadow:none;}
+.bec-z{position:absolute;bottom:14px;left:16px;font-size:1.1rem;font-weight:800;opacity:.85;}
+.bec-mass{position:absolute;top:14px;right:16px;font-size:0.82rem;opacity:.7;}
+.bec-sym{font-size:3.6rem;font-weight:900;line-height:1;}
+.bec-name{font-size:0.92rem;margin-top:6px;opacity:.85;}
+.bec-cat{font-size:0.72rem;margin-top:4px;opacity:.65;background:rgba(255,255,255,.15);
+  padding:2px 10px;border-radius:20px;}
+
+.t6-desc{
+  background:#f0f9f7;border-radius:12px;padding:14px 16px;
+  border:1.5px solid #a8d8d0;margin-top:4px;
+}
+.t6-desc p{font-weight:700;color:var(--teal);margin-bottom:8px;font-size:.93rem;}
+.t6-save-btn{
+  background:linear-gradient(135deg,var(--sage),#1a8c4a);
+  color:#fff;border:none;border-radius:10px;
+  padding:11px 28px;font-size:.97rem;font-weight:800;
+  cursor:pointer;font-family:'Tajawal',sans-serif;
+  box-shadow:0 4px 14px rgba(39,174,96,.3);transition:all .2s;
+  align-self:flex-start;margin-top:6px;
+}
+.t6-save-btn:hover{transform:translateY(-2px);}
+.t6-saved-confirm{
+  display:none;margin-top:10px;padding:10px 14px;
+  border-radius:9px;background:#eafaf1;color:var(--sage);
+  font-weight:700;font-size:.9rem;
+}
+.t6-saved-confirm.show{display:block;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <img src="https://i.postimg.cc/26jnR4Q1/sml-byt-hspr.png" alt="شعار" class="hdr-logo" onerror="this.style.display='none'">
+    <div class="hdr-txt">
+      <h1>⚛ مهمة الكيمياء البديلة</h1>
+      <h2>عالم العناصر والذرات</h2>
+      <p>الصف السابع والثامن — مادة العلوم</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- STUDENT INFO -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--teal)">📋</div>
+    <div class="sec-info"><h3 style="color:var(--teal)">بيانات الطالب</h3><p>يرجى تعبئة البيانات أولاً</p></div>
+  </div>
+  <div class="info-grid">
+    <div class="field"><label>اسم الطالب:</label><input id="stu-name" type="text" placeholder="اكتب اسمك الكامل..."></div>
+    <div class="field"><label>الصف والشعبة:</label><input id="stu-class" type="text" placeholder="مثال: 7أ"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TASK 1 — IDENTIFY ELEMENTS & SYMBOLS
+═══════════════════════════════════════════ -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--teal)">1</div>
+    <div class="sec-info">
+      <h3 style="color:var(--teal)">اعرف العناصر ورموزها</h3>
+      <p>النقاط: 10 | انقر على رمز العنصر ثم انقر على البطاقة الصحيحة</p>
+    </div>
+  </div>
+
+  <div class="banner teal">
+    <span class="icon">💡</span>
+    <span>لكل عنصر كيميائي <strong>رمز خاص</strong> يُكتب بحرف كبير أو حرف كبير وصغير. مثلاً: الأكسجين رمزه <strong>O</strong>، والصوديوم رمزه <strong>Na</strong>.<br>اضغط على الرمز من البنك أدناه ثم اضغط على بطاقة العنصر الصحيح.</span>
+  </div>
+
+  <p style="font-weight:700;color:var(--navy);margin-bottom:10px;">🏦 بنك الرموز — اختر رمزاً ثم انقر على البطاقة المناسبة:</p>
+  <div class="t1-symbols-pool" id="sym-pool">
+    <span class="sym-chip" data-sym="H"  onclick="pickSym(this)">H</span>
+    <span class="sym-chip" data-sym="O"  onclick="pickSym(this)">O</span>
+    <span class="sym-chip" data-sym="Na" onclick="pickSym(this)">Na</span>
+    <span class="sym-chip" data-sym="Fe" onclick="pickSym(this)">Fe</span>
+    <span class="sym-chip" data-sym="C"  onclick="pickSym(this)">C</span>
+    <span class="sym-chip" data-sym="N"  onclick="pickSym(this)">N</span>
+    <span class="sym-chip" data-sym="Ca" onclick="pickSym(this)">Ca</span>
+    <span class="sym-chip" data-sym="Au" onclick="pickSym(this)">Au</span>
+  </div>
+
+  <div class="t1-cards-grid" id="t1-grid" style="margin-top:18px;">
+    <!-- built by JS -->
+  </div>
+
+  <div class="t1-score" id="t1-score"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TASK 2 — WRITE SYMBOL + ATOMIC NUMBER
+═══════════════════════════════════════════ -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--amber)">2</div>
+    <div class="sec-info">
+      <h3 style="color:var(--amber)">اكتب الرمز والعدد الذري</h3>
+      <p>النقاط: 10 | اكتب رمز العنصر وعدده الذري لتظهر بطاقته</p>
+    </div>
+  </div>
+
+  <div class="banner amber">
+    <span class="icon">📌</span>
+    <span>
+      في بطاقة العنصر الكيميائية يُكتب <strong>رمز العنصر</strong> في المنتصف،
+      ويُكتب <strong>العدد الذري</strong> (عدد البروتونات) في <strong>أسفل اليسار</strong> من الرمز.
+      <br>مثال: الكربون رمزه <strong>C</strong> وعدده الذري <strong>6</strong>.
+    </span>
+  </div>
+
+  <div class="t2-grid" id="t2-grid"><!-- built by JS --></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TASK 3 — ATOM STRUCTURE (BOHR)
+═══════════════════════════════════════════ -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--teal)">3</div>
+    <div class="sec-info">
+      <h3 style="color:var(--teal)">مبنى الذرة — نموذج بور</h3>
+      <p>النقاط: 10 | اختر عنصراً واستكشف مبناه الذري</p>
+    </div>
+  </div>
+
+  <div class="banner teal" style="margin-bottom:18px;">
+    <span class="icon">⚛</span>
+    <span>
+      كل ذرة تتكون من <strong>نواة</strong> في المركز (بروتونات ونيوترونات)، وتدور حولها
+      <strong>إلكترونات</strong> في مدارات (طبقات). اختر عنصراً لترى مبناه.
+    </span>
+  </div>
+
+  <div class="t3-layout">
+    <div>
+      <div class="atom-selector">
+        <h4>اختر عنصراً:</h4>
+        <div class="atom-btns" id="atom-btns"><!-- built by JS --></div>
+      </div>
+      <div class="bohr-info" style="margin-top:18px;">
+        <table id="bohr-table">
+          <tr><td>اسم العنصر:</td><td id="bi-name">—</td></tr>
+          <tr><td>الرمز:</td><td id="bi-sym">—</td></tr>
+          <tr><td>العدد الذري:</td><td id="bi-z">—</td></tr>
+          <tr><td>عدد البروتونات:</td><td id="bi-p">—</td></tr>
+          <tr><td>عدد النيوترونات:</td><td id="bi-n">—</td></tr>
+          <tr><td>عدد الإلكترونات:</td><td id="bi-e">—</td></tr>
+          <tr><td>توزيع الإلكترونات:</td><td id="bi-dist">—</td></tr>
+        </table>
+      </div>
+      <textarea id="t3-answer" placeholder="اكتب ما لاحظته عن مبنى الذرة التي اخترتها..." style="margin-top:14px;min-height:80px;"></textarea>
+    </div>
+    <div class="bohr-wrap">
+      <div class="bohr-diagram">
+        <svg class="bohr-svg" id="bohr-svg" viewBox="0 0 260 260">
+          <text x="130" y="138" text-anchor="middle" fill="#ccc" font-size="14" font-family="Tajawal">اختر عنصراً</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TASK 4 — ELECTRON CONFIGURATION
+═══════════════════════════════════════════ -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--amber)">4</div>
+    <div class="sec-info">
+      <h3 style="color:var(--amber)">ترتيب الإلكترونات في المدارات</h3>
+      <p>النقاط: 15 | أدخل الإلكترونات في مداراتها بالترتيب الصحيح</p>
+    </div>
+  </div>
+
+  <div class="t4-intro">
+    <strong>قاعدة توزيع الإلكترونات:</strong><br>
+    المدار الأول يستوعب حتى <strong>2 إلكترون</strong> ← المدار الثاني يستوعب حتى <strong>8 إلكترونات</strong> ← المدار الثالث يستوعب حتى <strong>8 إلكترونات</strong>.
+    <br>يجب ملء المدار الأول أولاً قبل الانتقال للثاني، وهكذا.
+  </div>
+
+  <p style="font-weight:700;color:var(--navy);margin-bottom:12px;">اختر عنصراً لتوزيع إلكتروناته:</p>
+  <div class="t4-elem-pick" id="t4-pick"><!-- built by JS --></div>
+
+  <div class="t4-workspace">
+    <div class="orbit-builder" id="orbit-builder">
+      <p style="color:#888;font-size:0.92rem;">اختر عنصراً أولاً…</p>
+    </div>
+    <div class="config-display">
+      <h4>📊 التوزيع الإلكتروني</h4>
+      <div class="config-formula" id="config-formula">—</div>
+      <div id="t4-elem-info" style="font-size:0.85rem;opacity:.7;margin-top:4px;"></div>
+      <button class="t4-submit-btn" onclick="checkConfig()" style="margin-top:auto">✔ تحقق من توزيعي</button>
+      <div class="config-check" id="config-check"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TASK 5 — MATCHING ══ -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--teal)">5</div>
+    <div class="sec-info">
+      <h3 style="color:var(--teal)">طابق بين العنصر واستخدامه</h3>
+      <p>النقاط: 10 | اضغط على عنصر ثم اضغط على استخدامه الصحيح</p>
+    </div>
+  </div>
+  <div class="banner teal" style="margin-bottom:18px;">
+    <span class="icon">🔗</span>
+    <span>العناصر الكيميائية موجودة حولنا في كل مكان! اضغط على اسم العنصر في العمود الأيمن، ثم اضغط على استخدامه في العمود الأيسر.</span>
+  </div>
+  <div class="match-stage">
+    <div class="match-col">
+      <div class="match-col-title">🧪 العناصر</div>
+      <div id="match-elems"><!-- JS --></div>
+    </div>
+    <div class="match-connector">⇄</div>
+    <div class="match-col">
+      <div class="match-col-title">💡 الاستخدام في الحياة</div>
+      <div id="match-uses"><!-- JS --></div>
+    </div>
+  </div>
+  <div class="match-score-bar" id="match-score-bar"></div>
+</div>
+
+<!-- ══ TASK 6 — CREATE ELEMENT CARD ══ -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--amber)">6</div>
+    <div class="sec-info">
+      <h3 style="color:var(--amber)">أنشئ بطاقة عنصر من اختيارك</h3>
+      <p>النقاط: 15 | ادخل بيانات أي عنصر تعرفه لتنشئ بطاقته الكيميائية</p>
+    </div>
+  </div>
+  <div class="banner amber" style="margin-bottom:20px;">
+    <span class="icon">🃏</span>
+    <span>بطاقة العنصر تحتوي على: <strong>رمزه</strong> في المنتصف، <strong>عدده الذري</strong> أسفل اليسار، <strong>كتلته الذرية</strong> أعلى اليمين، واسمه أسفله. اختر عنصراً تحبه وأدخل بياناته!</span>
+  </div>
+  <div class="t6-layout">
+    <div class="t6-inputs">
+      <div class="t6-field">
+        <label>اختر من قائمة العناصر (أو أدخل بياناتك بنفسك):</label>
+        <select id="t6-select" onchange="t6FromSelect()">
+          <option value="">— اختر عنصراً —</option>
+        </select>
+      </div>
+      <div class="t6-field"><label>رمز العنصر:</label>
+        <input id="t6-sym" maxlength="3" placeholder="مثال: Fe" oninput="updateBigCard()"></div>
+      <div class="t6-field"><label>اسم العنصر بالعربية:</label>
+        <input id="t6-name-ar" placeholder="مثال: حديد" oninput="updateBigCard()"></div>
+      <div class="t6-field"><label>العدد الذري:</label>
+        <input id="t6-z" type="number" min="1" max="118" placeholder="مثال: 26" oninput="updateBigCard()"></div>
+      <div class="t6-field"><label>الكتلة الذرية (تقريبية):</label>
+        <input id="t6-mass" type="number" placeholder="مثال: 56" oninput="updateBigCard()"></div>
+      <div class="t6-field"><label>تصنيف العنصر:</label>
+        <select id="t6-cat" onchange="updateBigCard()">
+          <option value="">اختر التصنيف</option>
+          <option value="فلز">فلز</option>
+          <option value="لافلز">لافلز</option>
+          <option value="غاز نبيل">غاز نبيل</option>
+          <option value="شبه فلز">شبه فلز</option>
+        </select>
+      </div>
+    </div>
+    <div class="t6-preview">
+      <div class="big-elem-card empty" id="big-elem-card">
+        <span style="font-size:.9rem;">أدخل بيانات العنصر</span>
+      </div>
+      <button class="t6-save-btn" onclick="saveT6()">💾 احفظ بطاقتي</button>
+      <div class="t6-saved-confirm" id="t6-saved-confirm">✅ تم حفظ بطاقتك بنجاح!</div>
+    </div>
+  </div>
+  <div class="t6-desc" style="margin-top:18px;">
+    <p>🤔 لماذا اخترت هذا العنصر؟ أين نجده في حياتنا اليومية؟</p>
+    <textarea id="t6-answer" placeholder="اكتب إجابتك هنا..."></textarea>
+  </div>
+</div>
+
+<!-- RUBRIC -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--navy)">📊</div>
+    <div class="sec-info"><h3 style="color:var(--navy)">مرشد التقييم (Rubric)</h3><p>المجموع الكلي: 60 نقطة</p></div>
+  </div>
+  <div class="rubric-wrap">
+    <table class="rubric">
+      <thead><tr>
+        <th>المعيار</th><th>ممتاز (4)</th><th>جيد جداً (3)</th><th>جيد (2)</th><th>مقبول (1)</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>تحديد رموز العناصر (م1)</td><td>8 من 8 صحيحة</td><td>6-7 صحيحة</td><td>4-5 صحيحة</td><td>1-3 صحيحة</td></tr>
+        <tr><td>الرمز والعدد الذري (م2)</td><td>كل البطاقات كاملة</td><td>معظمها صحيح</td><td>نصفها صحيح</td><td>أقل من النصف</td></tr>
+        <tr><td>مبنى الذرة (م3)</td><td>وصف دقيق ومفصّل</td><td>وصف جيد</td><td>وصف جزئي</td><td>وصف مختصر</td></tr>
+        <tr><td>توزيع الإلكترونات (م4)</td><td>كل العناصر صحيحة</td><td>معظمها صحيح</td><td>نصفها صحيح</td><td>أخطاء كثيرة</td></tr>
+        <tr><td>المطابقة (م5)</td><td>6 من 6 صحيحة</td><td>4-5 صحيحة</td><td>2-3 صحيحة</td><td>0-1 صحيحة</td></tr>
+        <tr><td>بطاقة العنصر (م6)</td><td>مكتملة مع وصف مفصّل</td><td>مكتملة</td><td>ناقصة قليلاً</td><td>ناقصة كثيراً</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:12px;color:#888;font-size:.9rem;">المجموع الكلي: 60 نقطة</p>
+</div>
+
+<!-- SELF REFLECTION -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--teal)">💭</div>
+    <div class="sec-info"><h3 style="color:var(--teal)">التأمل الذاتي</h3><p>أجب بصدق لتطور نفسك</p></div>
+  </div>
+  <div class="reflect-grid">
+    <div class="reflect-q">
+      <label style="color:var(--teal)">🌟 ما الذي تعلمته الآن عن العناصر والذرات لم تكن تعرفه من قبل؟</label>
+      <textarea id="ref1" placeholder="اكتب هنا..."></textarea>
+    </div>
+    <div class="reflect-q">
+      <label style="color:var(--amber)">🤔 ما الذي وجدته صعباً وتحتاج لمزيد من الفهم؟</label>
+      <textarea id="ref2" placeholder="اكتب هنا..."></textarea>
+    </div>
+    <div class="reflect-q" style="grid-column:1/-1">
+      <label style="color:var(--navy)">⭐ كيف تقيّم أداءك؟</label>
+      <div class="stars-row" id="stars-row">
+        <button class="star-btn" data-v="1" onclick="rateSelf(1)">⭐</button>
+        <button class="star-btn" data-v="2" onclick="rateSelf(2)">⭐</button>
+        <button class="star-btn" data-v="3" onclick="rateSelf(3)">⭐</button>
+        <button class="star-btn" data-v="4" onclick="rateSelf(4)">⭐</button>
+        <button class="star-btn" data-v="5" onclick="rateSelf(5)">⭐</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE SUMMARY -->
+<div class="score-summary" id="score-summary">
+  <h3>🎉 ملخص أدائك</h3>
+  <div class="score-big" id="score-big">—</div>
+  <div class="score-sub">من أصل 60 نقطة</div>
+  <div class="score-grade" id="score-grade">—</div>
+</div>
+
+<!-- MOTIVATIONAL CARD -->
+<div class="card">
+  <div class="sec-bar">
+    <div class="sec-num" style="background:var(--teal)">🎁</div>
+    <div class="sec-info">
+      <h3 style="color:var(--teal)">بطاقتك التحفيزية</h3>
+      <p>بعد إكمال المهمة، احصل على بطاقة مخصصة باسمك</p>
+    </div>
+  </div>
+  <p style="color:#555;line-height:1.8;margin-bottom:20px;">
+    اضغط الزر لتوليد بطاقة تحفيزية جميلة بناءً على أدائك في المهمة، موقعة من <strong>المعلمة منى مصطفى</strong> 💚
+  </p>
+  <button class="gen-btn" onclick="generateCard()">✨ أنشئ بطاقتي التحفيزية</button>
+
+  <div class="card-wrap" id="card-wrap" style="margin-top:24px;">
+    <div id="mot-card">
+      <div class="mc-inner">
+        <div class="mc-stripe"></div>
+        <div class="mc-atom-icon">⚛</div>
+        <div class="mc-label">شهادة تقدير وتميّز</div>
+        <div class="mc-name" id="mc-name">—</div>
+        <div class="mc-badge-pill" id="mc-badge">🏆 ممتاز</div>
+        <div class="mc-score-line" id="mc-score-line"></div>
+        <div class="mc-msg" id="mc-msg">—</div>
+        <div class="mc-footer">
+          <div class="mc-icon-circle">⚛</div>
+          <div class="mc-sig">
+            بكل فخر واعتزاز،
+            <strong>المعلمة منى مصطفى</strong>
+            <span style="font-size:0.78rem;opacity:.7;display:block;">مادة العلوم — الفصل الثاني</span>
+          </div>
+        </div>
+        <div class="mc-bot-stripe"></div>
+      </div>
+    </div>
+    <button class="dl-btn" onclick="downloadCard()">⬇ تحميل البطاقة كصورة</button>
+  </div>
+</div>
+
+</main>
+<footer>
+  <p>مهمة الكيمياء البديلة — الصف السابع والثامن</p>
+  <p style="color:#aaa;font-size:0.8rem;margin-top:4px;">المعلمة منى مصطفى | مادة العلوم</p>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA
+══════════════════════════════════════════ */
+const ELEMENTS = [
+  { name:'هيدروجين', sym:'H',  z:1,  mass:1,   shell:[1] },
+  { name:'هيليوم',   sym:'He', z:2,  mass:4,   shell:[2] },
+  { name:'ليثيوم',   sym:'Li', z:3,  mass:7,   shell:[2,1] },
+  { name:'بيريليوم', sym:'Be', z:4,  mass:9,   shell:[2,2] },
+  { name:'بورون',    sym:'B',  z:5,  mass:11,  shell:[2,3] },
+  { name:'كربون',    sym:'C',  z:6,  mass:12,  shell:[2,4] },
+  { name:'نيتروجين', sym:'N',  z:7,  mass:14,  shell:[2,5] },
+  { name:'أكسجين',   sym:'O',  z:8,  mass:16,  shell:[2,6] },
+  { name:'فلور',     sym:'F',  z:9,  mass:19,  shell:[2,7] },
+  { name:'نيون',     sym:'Ne', z:10, mass:20,  shell:[2,8] },
+  { name:'صوديوم',   sym:'Na', z:11, mass:23,  shell:[2,8,1] },
+  { name:'ماغنيسيوم',sym:'Mg', z:12, mass:24,  shell:[2,8,2] },
+  { name:'ألومنيوم', sym:'Al', z:13, mass:27,  shell:[2,8,3] },
+  { name:'سيليكون',  sym:'Si', z:14, mass:28,  shell:[2,8,4] },
+  { name:'كبريت',    sym:'S',  z:16, mass:32,  shell:[2,8,6] },
+  { name:'كلور',     sym:'Cl', z:17, mass:35,  shell:[2,8,7] },
+  { name:'أرغون',    sym:'Ar', z:18, mass:40,  shell:[2,8,8] },
+  { name:'كالسيوم',  sym:'Ca', z:20, mass:40,  shell:[2,8,8,2] },
+  { name:'حديد',     sym:'Fe', z:26, mass:56,  shell:[2,8,14,2] },
+  { name:'ذهب',      sym:'Au', z:79, mass:197, shell:[2,8,18,32,18,1] },
+];
+const byZ  = z  => ELEMENTS.find(e=>e.z===z);
+const bySym= s  => ELEMENTS.find(e=>e.sym===s);
+const byName=n  => ELEMENTS.find(e=>e.name===n);
+
+/* colour per period */
+const zColor = z=>{
+  if(z<=2)  return '#e74c3c';
+  if(z<=10) return '#2980b9';
+  if(z<=18) return '#27ae60';
+  if(z<=36) return '#8e44ad';
+  return '#d35400';
+};
+
+/* ══════════════════════════════════════════
+   TASK 1
+══════════════════════════════════════════ */
+const T1_TARGETS = [
+  {name:'هيدروجين',sym:'H'},{name:'أكسجين',sym:'O'},
+  {name:'صوديوم',  sym:'Na'},{name:'حديد',  sym:'Fe'},
+  {name:'كربون',   sym:'C'},{name:'نيتروجين',sym:'N'},
+  {name:'كالسيوم', sym:'Ca'},{name:'ذهب',   sym:'Au'},
+];
+let t1ActiveSym=null, t1Correct=0;
+
+(function buildT1(){
+  const grid=document.getElementById('t1-grid');
+  T1_TARGETS.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='elem-target';d.dataset.correct=t.sym;
+    d.innerHTML=`<div class="t-drop" id="drop-${t.sym}">?</div>
+                 <div class="t-name">${t.name}</div>
+                 <div class="t-hint">اضغط لوضع الرمز</div>`;
+    d.onclick=()=>dropOnTarget(d,t.sym);
+    grid.appendChild(d);
+  });
+})();
+
+function pickSym(el){
+  if(el.classList.contains('used')) return;
+  document.querySelectorAll('.sym-chip').forEach(c=>c.style.outline='');
+  el.style.outline='3px solid #f9ca24';
+  t1ActiveSym=el.dataset.sym;
+}
+
+function dropOnTarget(card,correct){
+  if(!t1ActiveSym){alert('اختر رمزاً من البنك أولاً!');return;}
+  const drop=card.querySelector('.t-drop');
+  if(card.classList.contains('correct'))return;
+  if(t1ActiveSym===correct){
+    drop.textContent=t1ActiveSym;
+    card.classList.add('correct');
+    document.querySelector(`.sym-chip[data-sym="${t1ActiveSym}"]`).classList.add('used');
+    t1Correct++;
+    const sc=document.getElementById('t1-score');
+    sc.classList.add('show');
+    sc.textContent=`✅ أجبت بشكل صحيح عن ${t1Correct} من ${T1_TARGETS.length} عناصر`;
+  } else {
+    drop.textContent=t1ActiveSym;
+    card.classList.add('wrong');
+    setTimeout(()=>{card.classList.remove('wrong');drop.textContent='?';},800);
+  }
+  t1ActiveSym=null;
+  document.querySelectorAll('.sym-chip').forEach(c=>c.style.outline='');
+}
+
+/* ══════════════════════════════════════════
+   TASK 2
+══════════════════════════════════════════ */
+const T2_ELEMS=[
+  {name:'هيدروجين',z:1, sym:'H'},
+  {name:'أكسجين',  z:8, sym:'O'},
+  {name:'كربون',   z:6, sym:'C'},
+  {name:'صوديوم',  z:11,sym:'Na'},
+  {name:'نيتروجين',z:7, sym:'N'},
+  {name:'حديد',    z:26,sym:'Fe'},
+];
+
+(function buildT2(){
+  const grid=document.getElementById('t2-grid');
+  T2_ELEMS.forEach((el,i)=>{
+    const d=document.createElement('div');d.className='t2-item';
+    d.innerHTML=`
+      <h4>${el.name}</h4>
+      <div class="hint">اكتب الرمز والعدد الذري لتظهر البطاقة</div>
+      <div class="mini-card empty" id="mc2-${i}">
+        <span style="font-size:.85rem">البطاقة ستظهر هنا</span>
+      </div>
+      <div class="t2-inputs">
+        <input class="t2-inp sym" id="t2-sym-${i}" maxlength="3" placeholder="رمز" oninput="updateMiniCard(${i})">
+        <input class="t2-inp" id="t2-z-${i}" type="number" placeholder="العدد الذري" oninput="updateMiniCard(${i})">
+      </div>
+      <button class="t2-check-btn" onclick="checkT2(${i},${el.z},'${el.sym}')">تحقق ✔</button>
+      <div class="t2-feedback" id="t2-fb-${i}"></div>`;
+    grid.appendChild(d);
+  });
+})();
+
+function updateMiniCard(i){
+  const sym=document.getElementById(`t2-sym-${i}`).value.trim()||'?';
+  const z  =document.getElementById(`t2-z-${i}`).value.trim()||'';
+  const card=document.getElementById(`mc2-${i}`);
+  const elData=ELEMENTS.find(e=>e.sym===sym)||{};
+  card.className='mini-card';
+  card.style.background=`linear-gradient(135deg,${zColor(parseInt(z)||0)},#1a2f4a)`;
+  card.innerHTML=`
+    ${z?`<span class="mc-atomic">${z}</span>`:''}
+    <span class="mc-sym">${sym}</span>
+    ${elData.name?`<span class="mc-name">${elData.name}</span>`:''}`;
+}
+
+function checkT2(i,correctZ,correctSym){
+  const sym=document.getElementById(`t2-sym-${i}`).value.trim();
+  const z  =parseInt(document.getElementById(`t2-z-${i}`).value)||0;
+  const fb=document.getElementById(`t2-fb-${i}`);
+  fb.classList.add('show');
+  if(sym===correctSym && z===correctZ){
+    fb.className='t2-feedback show ok'; fb.textContent='✅ ممتاز! الرمز والعدد الذري صحيحان.';
+  } else if(sym===correctSym||z===correctZ){
+    fb.className='t2-feedback show hint';
+    fb.textContent=sym!==correctSym?`💡 الرمز غير صحيح. تلميح: يبدأ بـ "${correctSym[0]}"`:
+                                    `💡 العدد الذري غير صحيح. تلميح: إنه قريب من ${correctZ}`;
+  } else {
+    fb.className='t2-feedback show err'; fb.textContent='❌ كلاهما غير صحيح. حاول مجدداً!';
+  }
+}
+
+/* ══════════════════════════════════════════
+   TASK 3 — BOHR DIAGRAM
+══════════════════════════════════════════ */
+const T3_ELEMS=ELEMENTS.filter(e=>[1,2,3,6,7,8,10,11,12,17,18,20].includes(e.z));
+
+(function buildT3(){
+  const cont=document.getElementById('atom-btns');
+  T3_ELEMS.forEach(el=>{
+    const b=document.createElement('button');
+    b.className='atom-btn';b.textContent=`${el.sym} - ${el.name}`;
+    b.onclick=()=>showBohr(el,b);
+    cont.appendChild(b);
+  });
+})();
+
+function showBohr(el,btn){
+  document.querySelectorAll('.atom-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('bi-name').textContent=el.name;
+  document.getElementById('bi-sym').textContent=el.sym;
+  document.getElementById('bi-z').textContent=el.z;
+  document.getElementById('bi-p').textContent=el.z;
+  document.getElementById('bi-n').textContent=el.mass-el.z;
+  document.getElementById('bi-e').textContent=el.z;
+  document.getElementById('bi-dist').textContent=el.shell.join(' - ');
+  drawBohr(el);
+}
+
+function drawBohr(el){
+  const svg=document.getElementById('bohr-svg');
+  const cx=130,cy=130,W=260;
+  let html='';
+  const radii=[0,38,65,92,115,135,152];
+  const shellColors=['#f9ca24','#74b9ff','#a8e6cf','#fd79a8','#fdcb6e','#6c5ce7'];
+
+  /* orbit rings */
+  el.shell.forEach((_,i)=>{
+    html+=`<circle cx="${cx}" cy="${cy}" r="${radii[i+1]}"
+      fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>`;
+  });
+
+  /* nucleus */
+  html+=`<circle cx="${cx}" cy="${cy}" r="24"
+    fill="url(#nucGrad)" filter="url(#glow)"/>
+  <text x="${cx}" y="${cy-4}" text-anchor="middle"
+    fill="#fff" font-size="10" font-family="Cairo" font-weight="700">${el.z}p</text>
+  <text x="${cx}" y="${cy+9}" text-anchor="middle"
+    fill="#ffe" font-size="9" font-family="Cairo" opacity=".8">${el.mass-el.z}n</text>`;
+
+  /* electrons */
+  el.shell.forEach((count,si)=>{
+    const r=radii[si+1];
+    const col=shellColors[si%shellColors.length];
+    for(let ei=0;ei<count;ei++){
+      const angle=(2*Math.PI/count)*ei - Math.PI/2;
+      const ex=cx+r*Math.cos(angle);
+      const ey=cy+r*Math.sin(angle);
+      html+=`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5.5"
+        fill="${col}" stroke="#fff" stroke-width="1"/>`;
+    }
+  });
+
+  /* defs */
+  const defs=`<defs>
+    <radialGradient id="nucGrad" cx="40%" cy="35%">
+      <stop offset="0%" stop-color="#e67e22"/>
+      <stop offset="100%" stop-color="#c0392b"/>
+    </radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="bg" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#1a2f4a"/>
+      <stop offset="100%" stop-color="#0d1a2d"/>
+    </radialGradient>
+  </defs>
+  <rect width="260" height="260" rx="14" fill="url(#bg)"/>`;
+
+  svg.innerHTML=defs+html;
+}
+
+/* ══════════════════════════════════════════
+   TASK 4 — ELECTRON CONFIG
+══════════════════════════════════════════ */
+const T4_ELEMS=ELEMENTS.filter(e=>[1,2,3,6,7,8,10,11,12,17,18].includes(e.z));
+const SHELL_MAX=[2,8,8,18];
+let t4Current=null, t4UserShells=[];
+
+(function buildT4Pick(){
+  const pick=document.getElementById('t4-pick');
+  T4_ELEMS.forEach(el=>{
+    const b=document.createElement('button');
+    b.className='t4-pick-btn';
+    b.textContent=`${el.sym} (${el.z})`;
+    b.onclick=()=>loadConfig(el,b);
+    pick.appendChild(b);
+  });
+})();
+
+function loadConfig(el,btn){
+  document.querySelectorAll('.t4-pick-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  t4Current=el;
+  t4UserShells=el.shell.map(()=>0);
+  document.getElementById('t4-elem-info').textContent=`${el.name} — العدد الذري: ${el.z} — عدد الإلكترونات: ${el.z}`;
+  buildOrbitSlots(el);
+  updateConfigFormula();
+  document.getElementById('config-check').className='config-check';
+}
+
+function buildOrbitSlots(el){
+  const cont=document.getElementById('orbit-builder');
+  cont.innerHTML='';
+  const numShells=el.shell.length;
+  const labels=['المدار الأول (K)','المدار الثاني (L)','المدار الثالث (M)','المدار الرابع (N)'];
+  for(let si=0;si<numShells;si++){
+    const max=SHELL_MAX[si];
+    const row=document.createElement('div');row.className='orbit-row';
+    let slots='';
+    for(let j=0;j<max;j++){
+      slots+=`<div class="e-slot" id="slot-${si}-${j}" onclick="toggleSlot(${si},${j})"></div>`;
+    }
+    row.innerHTML=`<div class="orbit-label">${labels[si]}<br><span style="font-size:.75rem;color:#aaa;">حتى ${max}</span></div>
+                   <div class="orbit-slots">${slots}</div>`;
+    cont.appendChild(row);
+  }
+  t4UserShells=new Array(numShells).fill(0);
+}
+
+function toggleSlot(si,j){
+  if(!t4Current) return;
+  const max=SHELL_MAX[si];
+  const slotEl=document.getElementById(`slot-${si}-${j}`);
+  /* can only fill if previous shells are full */
+  const prevFull=si===0||t4UserShells[si-1]===t4Current.shell[si-1];
+  if(!prevFull&&!slotEl.classList.contains('filled')){
+    /* pulse the prev shell */
+    alert(`يجب ملء ${['المدار الأول','المدار الثاني','المدار الثالث'][si-1]} أولاً!`);
+    return;
+  }
+  if(slotEl.classList.contains('filled')){
+    /* can only remove from last occupied slot in this shell */
+    slotEl.classList.remove('filled');slotEl.textContent='';
+    t4UserShells[si]=Math.max(0,t4UserShells[si]-1);
+  } else {
+    if(t4UserShells[si]>=max){alert(`المدار ممتلئ! الحد الأقصى ${max} إلكترون`);return;}
+    slotEl.classList.add('filled');slotEl.textContent='e⁻';
+    t4UserShells[si]++;
+  }
+  updateConfigFormula();
+}
+
+function updateConfigFormula(){
+  if(!t4Current){document.getElementById('config-formula').textContent='—';return;}
+  const parts=t4UserShells.map((n,i)=>n>0?`${n}`:'·');
+  document.getElementById('config-formula').textContent=
+    t4UserShells.filter(n=>n>0).map((n,i)=>`مدار ${i+1}: ${n}`).join(' | ')||'—';
+}
+
+function checkConfig(){
+  if(!t4Current){alert('اختر عنصراً أولاً');return;}
+  const correct=t4Current.shell;
+  const isRight=correct.every((n,i)=>t4UserShells[i]===n)&&t4UserShells.length>=correct.length;
+  const total=t4UserShells.reduce((a,b)=>a+b,0);
+  const chk=document.getElementById('config-check');
+  chk.classList.add('show');
+  if(isRight){
+    chk.className='config-check show ok';
+    chk.textContent=`✅ ممتاز! التوزيع الصحيح: ${correct.join(' - ')}`;
+  } else {
+    chk.className='config-check show err';
+    chk.textContent=`❌ التوزيع غير صحيح. مجموع الإلكترونات يجب أن يكون ${t4Current.z}، وضعت ${total}.`;
+  }
+}
+
+/* ══════════════════════════════════════════
+   TASK 5 — MATCHING
+══════════════════════════════════════════ */
+const T5_PAIRS = [
+  {elem:'أكسجين (O)',   use:'التنفس وحرق الوقود 🔥'},
+  {elem:'حديد (Fe)',    use:'صناعة السيارات والمباني 🏗️'},
+  {elem:'كالسيوم (Ca)', use:'تقوية العظام والأسنان 🦷'},
+  {elem:'كربون (C)',    use:'الأقلام الرصاص والماس ✏️'},
+  {elem:'صوديوم (Na)',  use:'ملح الطعام (NaCl) 🧂'},
+  {elem:'ذهب (Au)',     use:'المجوهرات والإلكترونيات 💍'},
+];
+let t5SelElem=null, t5SelUse=null, t5Matched=0;
+
+(function buildT5(){
+  // Shuffle uses
+  const uses=[...T5_PAIRS].sort(()=>Math.random()-.5);
+  const eCol=document.getElementById('match-elems');
+  const uCol=document.getElementById('match-uses');
+  T5_PAIRS.forEach((p,i)=>{
+    const eb=document.createElement('button');
+    eb.className='match-item';eb.dataset.key=p.elem;eb.textContent=p.elem;
+    eb.onclick=()=>t5PickElem(eb);eCol.appendChild(eb);
+  });
+  uses.forEach((p,i)=>{
+    const ub=document.createElement('button');
+    ub.className='match-item';ub.dataset.key=p.use;ub.textContent=p.use;
+    ub.onclick=()=>t5PickUse(ub);uCol.appendChild(ub);
+  });
+})();
+
+function t5PickElem(btn){
+  if(btn.classList.contains('matched-ok'))return;
+  document.querySelectorAll('#match-elems .match-item').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');t5SelElem=btn;tryT5Match();
+}
+function t5PickUse(btn){
+  if(btn.classList.contains('matched-ok'))return;
+  document.querySelectorAll('#match-uses .match-item').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');t5SelUse=btn;tryT5Match();
+}
+function tryT5Match(){
+  if(!t5SelElem||!t5SelUse)return;
+  const elemKey=t5SelElem.dataset.key;
+  const useKey=t5SelUse.dataset.key;
+  const pair=T5_PAIRS.find(p=>p.elem===elemKey&&p.use===useKey);
+  if(pair){
+    t5SelElem.classList.remove('active');t5SelElem.classList.add('matched-ok');t5SelElem.onclick=null;
+    t5SelUse.classList.remove('active');t5SelUse.classList.add('matched-ok');t5SelUse.onclick=null;
+    t5Matched++;
+    const bar=document.getElementById('match-score-bar');
+    bar.classList.add('show');
+    bar.textContent=t5Matched===T5_PAIRS.length
+      ?`🎉 رائع! طابقت جميع العناصر بشكل صحيح! (${t5Matched}/${T5_PAIRS.length})`
+      :`✅ مطابقات صحيحة: ${t5Matched} من ${T5_PAIRS.length}`;
+  } else {
+    t5SelElem.classList.add('matched-err');t5SelUse.classList.add('matched-err');
+    setTimeout(()=>{
+      t5SelElem.classList.remove('matched-err','active');
+      t5SelUse.classList.remove('matched-err','active');
+    },600);
+  }
+  t5SelElem=null;t5SelUse=null;
+}
+
+/* ══════════════════════════════════════════
+   TASK 6 — ELEMENT CARD CREATOR
+══════════════════════════════════════════ */
+const CAT_COLORS={
+  'فلز':      'linear-gradient(145deg,#1a5276,#2980b9)',
+  'لافلز':    'linear-gradient(145deg,#1a6630,#27ae60)',
+  'غاز نبيل': 'linear-gradient(145deg,#4a235a,#8e44ad)',
+  'شبه فلز':  'linear-gradient(145deg,#7d4e00,#e67e22)',
+  '':         'linear-gradient(145deg,var(--navy),var(--teal))',
+};
+let t6Saved=false;
+
+(function buildT6Select(){
+  const sel=document.getElementById('t6-select');
+  ELEMENTS.forEach(el=>{
+    const o=document.createElement('option');
+    o.value=el.sym;o.textContent=`${el.sym} — ${el.name} (${el.z})`;
+    sel.appendChild(o);
+  });
+})();
+
+function t6FromSelect(){
+  const sym=document.getElementById('t6-select').value;
+  if(!sym)return;
+  const el=bySym(sym);if(!el)return;
+  document.getElementById('t6-sym').value=el.sym;
+  document.getElementById('t6-name-ar').value=el.name;
+  document.getElementById('t6-z').value=el.z;
+  document.getElementById('t6-mass').value=el.mass;
+  updateBigCard();
+}
+
+function updateBigCard(){
+  const sym =document.getElementById('t6-sym').value.trim();
+  const name=document.getElementById('t6-name-ar').value.trim();
+  const z   =document.getElementById('t6-z').value.trim();
+  const mass=document.getElementById('t6-mass').value.trim();
+  const cat =document.getElementById('t6-cat').value;
+  const card=document.getElementById('big-elem-card');
+  if(!sym&&!name&&!z){
+    card.className='big-elem-card empty';
+    card.innerHTML='<span style="font-size:.9rem;">أدخل بيانات العنصر</span>';
+    return;
+  }
+  card.className='big-elem-card';
+  card.style.background=CAT_COLORS[cat]||CAT_COLORS[''];
+  card.innerHTML=`
+    ${mass?`<span class="bec-mass">${mass}</span>`:''}
+    ${z?`<span class="bec-z">${z}</span>`:''}
+    <span class="bec-sym">${sym||'?'}</span>
+    ${name?`<span class="bec-name">${name}</span>`:''}
+    ${cat?`<span class="bec-cat">${cat}</span>`:''}`;
+}
+
+function saveT6(){
+  const sym=document.getElementById('t6-sym').value.trim();
+  if(!sym){alert('أدخل رمز العنصر أولاً');return;}
+  t6Saved=true;
+  const conf=document.getElementById('t6-saved-confirm');
+  conf.classList.add('show');
+  setTimeout(()=>conf.classList.remove('show'),3000);
+}
+
+
+let selfRating=0;
+function rateSelf(v){
+  selfRating=v;
+  document.querySelectorAll('.star-btn').forEach(b=>{
+    b.classList.toggle('on',parseInt(b.dataset.v)<=v);
+  });
+}
+
+/* ══════════════════════════════════════════
+   SCORE + CARD
+══════════════════════════════════════════ */
+function calcScore(){
+  // Q1
+  const q1=Math.min(10,(t1Correct/T1_TARGETS.length)*10);
+  // Q2
+  let q2=0;
+  T2_ELEMS.forEach((el,i)=>{
+    const sym=document.getElementById(`t2-sym-${i}`).value.trim();
+    const z=parseInt(document.getElementById(`t2-z-${i}`).value)||0;
+    if(sym===el.sym) q2+=0.83;
+    if(z===el.z)     q2+=0.83;
+  });
+  q2=Math.min(10,q2);
+  // Q3
+  const t3txt=document.getElementById('t3-answer').value.trim();
+  const q3=Math.min(10,t3txt.length>30?10:Math.floor(t3txt.length/6));
+  // Q4
+  let q4=0;
+  if(t4Current){
+    const correct=t4Current.shell;
+    const match=correct.filter((n,i)=>t4UserShells[i]===n).length;
+    q4=Math.min(15,Math.round((match/correct.length)*15));
+  }
+  // Q5
+  const q5=Math.min(10,Math.round((t5Matched/T5_PAIRS.length)*10));
+  // Q6
+  const sym6=document.getElementById('t6-sym').value.trim();
+  const z6  =document.getElementById('t6-z').value.trim();
+  const mass6=document.getElementById('t6-mass').value.trim();
+  const ans6=document.getElementById('t6-answer').value.trim();
+  let q6=0;
+  if(sym6) q6+=4; if(z6) q6+=4; if(mass6) q6+=3;
+  if(ans6.length>20) q6+=4;
+  q6=Math.min(15,q6);
+  const total=Math.min(60,q1+q2+q3+q4+q5+q6);
+  return{q1,q2,q3,q4,q5,q6,total};
+}
+
+function getGrade(s){
+  if(s>=54) return{label:'🏆 ممتاز',color:'#f9ca24',msgs:[
+    'تألقت تألقاً رائعاً! فهمك للعناصر والذرات يجعلني فخورة جداً بك. واصل هذا التميز!',
+    'ما شاء الله عليك! أداؤك الاستثنائي في جميع المهام الست يعكس عقلاً نيّراً ومثابراً!']};
+  if(s>=43) return{label:'⭐ جيد جداً',color:'#a8e6cf',msgs:[
+    'عمل رائع! أظهرت فهماً عميقاً لمبنى الذرة والعناصر في معظم المهام. أنا واثقة أنك ستصل إلى القمة!',
+    'أحسنت! جهدك واضح في كل إجابة. استمر بهذه الروح المتميزة!']};
+  if(s>=30) return{label:'👍 جيد',color:'#74b9ff',msgs:[
+    'جهد واضح وأنت في الطريق الصحيح! مزيد من المراجعة سيجعلك ممتازاً بإذن الله.',
+    'أداء جيد! الكيمياء تحتاج صبراً وأنت تمتلكه. استمر!']};
+  return{label:'💪 تحتاج مراجعة',color:'#fd79a8',msgs:[
+    'لا تحبط! كل خطأ هو فرصة للتعلم. أنا أؤمن بك وبقدراتك. حاول مرة أخرى!',
+    'الأخطاء معلمنا الأول. المهم أنك حاولت. أنا هنا دائماً لمساعدتك!']};
+}
+
+function generateCard(){
+  const scores=calcScore();
+  const grade=getGrade(scores.total);
+  const name=document.getElementById('stu-name').value.trim()||'الطالب العزيز';
+  const sumEl=document.getElementById('score-summary');
+  sumEl.classList.add('show');
+  document.getElementById('score-big').textContent=Math.round(scores.total);
+  document.getElementById('score-grade').textContent=grade.label;
+  setTimeout(()=>sumEl.scrollIntoView({behavior:'smooth',block:'center'}),100);
+  document.getElementById('mc-name').textContent=name;
+  const badge=document.getElementById('mc-badge');
+  badge.textContent=grade.label;
+  badge.style.background=grade.color;
+  badge.style.color='#1a2f1a';
+  document.getElementById('mc-score-line').textContent=`النقاط: ${Math.round(scores.total)} / 60`;
+  const msgs=grade.msgs;
+  document.getElementById('mc-msg').textContent=
+    `${msgs[Math.floor(Math.random()*msgs.length)]}`;
+  const wrap=document.getElementById('card-wrap');
+  wrap.classList.add('show');
+  setTimeout(()=>wrap.scrollIntoView({behavior:'smooth',block:'center'}),200);
+}
+
+function downloadCard(){
+  const card=document.getElementById('mot-card');
+  const name=document.getElementById('stu-name').value.trim()||'الطالب';
+  html2canvas(card,{scale:2,useCORS:true,backgroundColor:null}).then(c=>{
+    const a=document.createElement('a');
+    a.download=`بطاقة-${name}.png`;
+    a.href=c.toDataURL('image/png');
+    a.click();
+  });
+}
+</script>
+</body>
+</html>
